@@ -113,13 +113,11 @@
   function buildCard(work, index) {
     const cat = categoryOf(work.category);
 
-    const card = document.createElement('button');
-    card.type = 'button';
+    /* an <article> holding one <button>: a button may not contain a heading,
+       and the trigger is stretched over the card with ::after instead */
+    const card = document.createElement('article');
     card.className = 'card';
     card.style.setProperty('--d', `${Math.min(index, 8) * 55}ms`);
-
-    const label = [work.title, work.subtitle].filter(Boolean).join(' — ');
-    card.setAttribute('aria-label', `${label} 영상 재생`);
 
     /* thumb */
     const thumb = document.createElement('div');
@@ -149,7 +147,16 @@
 
     const title = document.createElement('h3');
     title.className = 'card-title';
-    title.textContent = work.title;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'card-trigger';
+    trigger.textContent = work.title;
+    trigger.setAttribute(
+      'aria-label',
+      `${[work.title, work.subtitle].filter(Boolean).join(' — ')} 영상 재생`
+    );
+    title.append(trigger);
     body.append(title);
 
     if (work.subtitle) {
@@ -184,7 +191,7 @@
     card.append(thumb, body);
 
     loadThumb(img, work.videoId);
-    card.addEventListener('click', () => openLightbox(work));
+    trigger.addEventListener('click', () => openLightbox(work));
 
     return card;
   }

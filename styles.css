@@ -396,10 +396,10 @@ ul { list-style: none; padding: 0; }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  text-align: left;
   opacity: 0;
   transform: translateY(18px);
 }
@@ -429,7 +429,7 @@ ul { list-style: none; padding: 0; }
 .card-thumb img.is-loaded { opacity: 1; }
 
 .card:hover .card-thumb img,
-.card:focus-visible .card-thumb img { transform: scale(1.045); }
+.card:has(.card-trigger:focus-visible) .card-thumb img { transform: scale(1.045); }
 
 .card-veil {
   position: absolute;
@@ -439,7 +439,7 @@ ul { list-style: none; padding: 0; }
   transition: opacity .4s var(--ease);
 }
 .card:hover .card-veil,
-.card:focus-visible .card-veil { opacity: 1; }
+.card:has(.card-trigger:focus-visible) .card-veil { opacity: 1; }
 
 .card-play {
   position: absolute;
@@ -451,7 +451,7 @@ ul { list-style: none; padding: 0; }
   transition: opacity .4s var(--ease), transform .4s var(--ease);
 }
 .card:hover .card-play,
-.card:focus-visible .card-play { opacity: 1; transform: scale(1); }
+.card:has(.card-trigger:focus-visible) .card-play { opacity: 1; transform: scale(1); }
 
 .card-play span {
   display: grid;
@@ -475,7 +475,25 @@ ul { list-style: none; padding: 0; }
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.021em;
-  transition: color .3s var(--ease);
+}
+
+/* stretched trigger: keeps one real button while the whole card stays clickable */
+.card-trigger {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  padding: 0;
+}
+.card-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.card-trigger:focus-visible { outline: none; }
+.card:has(.card-trigger:focus-visible) .card-trigger::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 .card-sub {
   font-size: .875rem;
