@@ -35,7 +35,7 @@ index.html (207줄)  styles.css (708줄)  main.js (399줄)  data/works.json (25�
 - **빌드 도구 없음.** 프레임워크·번들러 없이 순수 HTML/CSS/JS. 파일을 그대로 올리면 동작합니다.
 - **영상 데이터는 `data/works.json` 한 곳에.** 비개발자가 객체 하나만 추가하면 항목이 늘어납니다.
 - **구성**: Hero(대표 영상 풀블리드) → Works(카테고리 필터 + 카드 그리드) → Contact
-- **카테고리**: `ALL` / `SKETCH`(13) / `DOCUMENTARY`(2) / `MINISTRY`(10)
+- **카테고리 탭 3개**: `SKETCH`(13) / `DOCUMENTARY`(2) / `MINISTRY`(10) — **기본 선택은 SKETCH**
   라벨은 `works.json`의 `categories` 한 곳에서만 관리 → `MINISTRY` → `CHURCH` 변경은 한 줄 수정
 - **딥링크**: `#works?cat=ministry` 로 특정 탭이 열린 채 공유 가능
   (교회엔 ministry 링크, 업체엔 sketch 링크를 보내는 용도)
@@ -100,7 +100,10 @@ index.html (207줄)  styles.css (708줄)  main.js (399줄)  data/works.json (25�
 
 로컬 서버(`python3 -m http.server`)로 브라우저에서 직접 확인했습니다.
 
-- ✅ 카테고리 필터 4개 모두 전환 / 개수 표기 정확 (ALL 25 · SKETCH 13 · DOCUMENTARY 2 · MINISTRY 10)
+- ✅ 카테고리 필터 3개 전환 / 개수 표기 정확 (SKETCH 13 · DOCUMENTARY 2 · MINISTRY 10)
+- ✅ 최초 진입 시 SKETCH 선택 + 카드 13장만 렌더링 (ALL 시절 25장 대비 초기 부하 감소)
+- ✅ 탭 전환 시 필터 바가 헤더 바로 아래로 스크롤 (히어로까지 올라가지 않음)
+- ✅ 모바일에서 탭 3개 한 줄 배치 (390px 기준 가장 넓은 DOCUMENTARY가 칼럼 폭 116.7px 중 102.5px)
 - ✅ 모달 재생 / ESC / 모달 밖 클릭 닫힘 / 닫으면 iframe 제거되어 재생 정지
 - ✅ 딥링크 `#works?cat=documentary` 새로고침 진입 시 해당 탭 선택 + 스크롤
 - ✅ 썸네일 폴백 — 일부러 404를 내서 `hqdefault`로 넘어가는 것 확인

@@ -337,18 +337,17 @@ ul { list-style: none; padding: 0; }
   padding-inline: var(--gutter);
 }
 
+/* three tabs, always on one line — never a horizontal scroller */
 .filter-bar {
   display: flex;
   gap: clamp(.3rem, 1.4vw, 1rem);
-  overflow-x: auto;
-  scrollbar-width: none;
   border-bottom: 1px solid var(--line);
 }
-.filter-bar::-webkit-scrollbar { display: none; }
 
 .filter-btn {
   position: relative;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   padding: .1rem .85rem 1rem;
   text-align: left;
   color: var(--text-mute);
@@ -390,6 +389,16 @@ ul { list-style: none; padding: 0; }
   vertical-align: super;
   margin-left: .25rem;
   color: var(--text-mute);
+}
+
+/* narrow phones: equal thirds and tighter type so all three fit at 390px */
+@media (max-width: 560px) {
+  .filter-bar { gap: 0; }
+  .filter-btn { flex: 1 1 0; padding-inline: 0; }
+  .filter-btn::after { left: 0; right: .7rem; }
+  .filter-en { font-size: .7rem; letter-spacing: .04em; }
+  .filter-ko { font-size: .6rem; }
+  .filter-count { margin-left: .12rem; }
 }
 
 /* grid: 1 → 2 → 3 columns */

@@ -7,7 +7,6 @@
   'use strict';
 
   const DATA_URL = 'data/works.json';
-  const ALL = 'all';
 
   const el = {
     filterBar:  document.getElementById('filterBar'),
@@ -26,7 +25,10 @@
     year:       document.getElementById('year'),
   };
 
-  const state = { categories: [], works: [], current: ALL };
+  /* `current` is set from works.json once loaded — the first category wins */
+  const state = { categories: [], works: [], current: null };
+
+  const defaultCat = () => (state.categories[0] ? state.categories[0].id : null);
 
   /* ── thumbnails ────────────────────────────────────────────────────────── */
 
@@ -71,13 +73,10 @@
 
   const categoryOf = (id) => state.categories.find((c) => c.id === id) || null;
 
-  const countIn = (id) =>
-    id === ALL ? state.works.length : state.works.filter((w) => w.category === id).length;
+  const countIn = (id) => state.works.filter((w) => w.category === id).length;
 
   function renderFilters() {
-    const tabs = [{ id: ALL, label: 'ALL', labelKo: '전체' }, ...state.categories];
-
-    el.filterBar.replaceChildren(...tabs.map((cat) => {
+    el.filterBar.replaceChildren(...state.categories.map((cat) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn';
@@ -99,7 +98,7 @@
       ko.textContent = cat.labelKo;
 
       btn.append(en, ko);
-      btn.addEventListener('click', () => setCategory(cat.id, { scroll: false }));
+      btn.addEventListener('click', () => setCategory(cat.id, { scroll: true }));
       return btn;
     }));
   }
@@ -196,10 +195,17 @@
     return card;
   }
 
+  /* `order` pins an item near the top; everything else keeps works.json order.
+     Array#sort is stable, so untagged items never shuffle among themselves. */
+  const byOrder = (a, b) => {
+    const rank = (w) => (typeof w.order === 'number' && isFinite(w.order) ? w.order : Infinity);
+    return rank(a) - rank(b);
+  };
+
   function renderGrid() {
-    const list = state.current === ALL
-      ? state.works
-      : state.works.filter((w) => w.category === state.current);
+    const list = state.works
+      .filter((w) => w.category === state.current)
+      .sort(byOrder);
 
     const frag = document.createDocumentFragment();
     const cards = list.map((work, i) => buildCard(work, i));
@@ -225,27 +231,52 @@
     return { section, cat: cat ? cat.toLowerCase() : null };
   }
 
-  const isValidCat = (id) => id === ALL || state.categories.some((c) => c.id === id);
+  const isValidCat = (id) => state.categories.some((c) => c.id === id);
 
   function writeHash() {
-    const hash = state.current === ALL ? '#works' : `#works?cat=${state.current}`;
+    const hash = `#works?cat=${state.current}`;
     if (window.location.hash !== hash) {
       history.replaceState(null, '', hash);
     }
   }
 
   function setCategory(id, { scroll = false, updateHash = true } = {}) {
-    if (!isValidCat(id)) id = ALL;
+    if (!isValidCat(id)) id = defaultCat();
+    if (!id) return;
 
     state.current = id;
     syncFilterState();
     renderGrid();
     if (updateHash) writeHash();
+    if (scroll) scrollToFilters();
+  }
 
-    if (scroll) {
-      document.getElementById('works')
-        .scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    }
+  /**
+   * Park the filter bar just under the fixed header, so switching tabs never
+   * strands you below a shorter list — and never throws you back to the hero.
+   *
+   * The bar is `position: sticky`, and once it is pinned both offsetTop and
+   * getBoundingClientRect report the *pinned* spot, not where the bar actually
+   * sits in the document — measuring that way lands well past the grid. So drop
+   * it to static just long enough to read its real position.
+   */
+  function scrollToFilters() {
+    const wrap = document.querySelector('.filter-wrap');
+    if (!wrap) return;
+
+    const headerH = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--header-h')
+    ) || 0;
+
+    const prevPosition = wrap.style.position;
+    wrap.style.position = 'static';
+    const naturalTop = wrap.getBoundingClientRect().top + window.scrollY;
+    wrap.style.position = prevPosition;
+
+    window.scrollTo({
+      top: Math.max(0, naturalTop - headerH),
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
   }
 
   const prefersReducedMotion = () =>
@@ -253,9 +284,15 @@
 
   function applyHash({ scroll }) {
     const { section, cat } = parseHash();
-    if (cat && isValidCat(cat)) {
-      setCategory(cat, { scroll: scroll && section === 'works', updateHash: false });
-    }
+
+    /* plain #works / #contact are ordinary anchors — leave the tab alone */
+    if (!cat) return;
+
+    /* an unknown cat falls back, and the address bar is corrected to match */
+    setCategory(isValidCat(cat) ? cat : defaultCat(), {
+      scroll: scroll && section === 'works',
+      updateHash: true,
+    });
   }
 
   /* ── lightbox ──────────────────────────────────────────────────────────── */
@@ -373,15 +410,15 @@
       return true;
     });
 
-    const { cat } = parseHash();
-    if (cat && isValidCat(cat)) state.current = cat;
+    /* a missing or unknown ?cat= falls back to the first category (SKETCH) */
+    const { section, cat } = parseHash();
+    state.current = (cat && isValidCat(cat)) ? cat : defaultCat();
 
     renderHero();
     renderFilters();
     renderGrid();
 
     /* a hash like #works?cat=x isn't a real element id, so scroll it ourselves */
-    const { section } = parseHash();
     if (section === 'works' && cat) {
       requestAnimationFrame(() => {
         document.getElementById('works').scrollIntoView({ behavior: 'auto', block: 'start' });

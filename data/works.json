@@ -163,6 +163,7 @@
       "client": null,
       "year": "2026",
       "category": "ministry",
+      "order": 3,
       "featured": false
     },
     {
@@ -213,16 +214,18 @@
       "client": "다니엘기도회",
       "year": "2025",
       "category": "ministry",
+      "order": 1,
       "featured": false
     },
     {
       "videoId": "3d-7FZJOsQ4",
-      "title": "SOS",
-      "subtitle": "현장 스케치",
+      "title": "2025 Save Our Spirits",
+      "subtitle": "연예인 연합 예배",
       "rawTitle": "SOS 스케치 영상",
       "client": null,
       "year": "2025",
       "category": "ministry",
+      "order": 2,
       "featured": false
     },
     {

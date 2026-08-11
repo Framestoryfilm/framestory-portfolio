@@ -19,7 +19,7 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 
 ---
 
-## ⚠️ 먼저 확인해 주셔야 할 항목 (6건)
+## ⚠️ 먼저 확인해 주셔야 할 항목 (5건 — 1건 확인 완료)
 
 기존 Google Sites 제목에는 있었지만 **YouTube 원본 제목에는 존재하지 않는 정보**입니다.
 사실일 수도 있지만 oEmbed로는 근거가 없어 **임의로 넣지 않았습니다.** 맞다면 알려주시면 반영하겠습니다.
@@ -29,7 +29,7 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `iNNt6UR2TQw` | 2026 아산 이순신 축제 \| 축제 현장 스케치 | 이순신 축제 스케치 영상 v최종 | **이순신 축제** | **"아산"** 이 맞는지. 원본에 지역명 없음. (`v최종`은 작업 파일명 흔적이라 제거) |
 | `uWvlMqs_UGs` | 홈플러스 Do Dream Festival 2024 \| 장애인·비장애인 통합 행사 스케치 | '두드림 페스티벌' _ 스케치 영상 | **두드림 페스티벌** | **"홈플러스"**, **"장애인·비장애인 통합 행사"**, **연도 2024** 전부 원본에 없음. 업로드일은 2025-06-26 |
 | `fRE-RrUca70` | 동작구청 2024 어린이 참여 행사 「함께하자 GO!」 | 함께하자 GO! _ 스케치 영상 | **함께하자 GO!** | **"동작구청"**, **"어린이 참여 행사"**, **연도 2024** 원본에 없음. 업로드일은 2025-06-26 |
-| `3d-7FZJOsQ4` | 2025 'Save Our Spirit' 연예인 연합 예배 스케치 | SOS 스케치 영상 | **SOS** | **"Save Our Spirit"**, **"연예인 연합 예배"** 원본에 없음. SOS가 그 약자가 맞다면 제목을 늘려드릴 수 있습니다 |
+| ~~`3d-7FZJOsQ4`~~ | ~~2025 'Save Our Spirit' 연예인 연합 예배 스케치~~ | SOS 스케치 영상 | **2025 Save Our Spirits / 연예인 연합 예배** | ✅ **2026-08-11 확인 완료** — SOS는 Save Our Spirits의 약자가 맞다고 확인받아 풀네임으로 반영했습니다 |
 | `SL3nU7qgLZE` | 2026 라면 박람회 \| 글로벌 식품 산업 전시 스케치 | 2026 라면박람회 스케치영상 | **2026 라면박람회** | **"글로벌 식품 산업 전시"** 원본에 없어 제외 |
 | `OSPsoWUb1wg` | (신규) | 2024 YEONTAN _ 스케치 | **2024 YEONTAN** | 제목은 2024인데 **업로드일은 2025-06-26**. 연도는 제목 기준 2024로 넣었습니다 |
 
@@ -85,7 +85,7 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `u4l5cqTLKf8` | 2026 오륜교회 중등부 여름수련회 Day1 | 2026 오륜교회 중등부 여름수련회 | Day 1 | 2026 | ministry |
 | `q3YiojSV-Xk` | 2026 오륜교회 중등부 여름수련회 Day2 | 2026 오륜교회 중등부 여름수련회 | Day 2 | 2026 | ministry |
 | `KUeraiyJGKY` | [2025 다니엘기도회] 21일간의 여정 - 스케치영상 | 2025 다니엘기도회 | 21일간의 여정 | 2025 | ministry |
-| `3d-7FZJOsQ4` | SOS 스케치 영상 | SOS | 현장 스케치 | 2025 | ministry |
+| `3d-7FZJOsQ4` | SOS 스케치 영상 | 2025 Save Our Spirits | 연예인 연합 예배 | 2025 | ministry |
 | `5DOB_zNmHyY` | [2025 GIL 여름수련회] 스케치 영상 | 2025 GIL 여름수련회 | 현장 스케치 | 2025 | ministry |
 | `0Irs6AIwN98` | '15사단 신병교육대 군선교' _ 스케치영상 | 15사단 신병교육대 군선교 | 현장 스케치 | 2025 | ministry |
 | `OSPsoWUb1wg` | 2024 YEONTAN _ 스케치 | 2024 YEONTAN | 현장 스케치 | 2024 | ministry |
