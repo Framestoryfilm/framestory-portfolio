@@ -112,10 +112,22 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `KUeraiyJGKY`, `uFxzytt7AGk`, `HFFFA533KQY` | 다니엘기도회 | 업로드 채널 |
 | `IEi7zHxJrhY`, `rS2CmUgepvM`, `u4l5cqTLKf8`, `q3YiojSV-Xk` | 오륜교회 | 원본 제목에 명시 |
 
-나머지 9편은 `client: null` — 추측하지 않았습니다.
+위 **13편**만 채웠고, 나머지 **12편은 `client: null`** 입니다 — 추측하지 않았습니다.
 
 ## 대표 영상 (featured)
 
-`iNNt6UR2TQw` (이순신 축제) 를 `featured: true` 로 지정했습니다.
-전체 화면 16:9 실사 촬영본이라 히어로 배경과 공유 썸네일(og-image)에 가장 잘 맞았습니다.
-바꾸시려면 `data/works.json`에서 `featured`를 옮기면 되고, og 이미지는 별도 파일이라 따로 교체해야 합니다.
+현재 **`2KXIKStzhJM` (마피아42 × 한양대)** 가 `featured: true` 입니다. (2026-08-11 변경)
+
+히어로 배경과 「대표 영상 재생」 버튼이 이 항목을 따라갑니다.
+바꾸는 방법과 주의점은 README의 **「대표 영상(히어로) 바꾸기」** 를 보세요 —
+`works.json`만 고치면 히어로는 자동으로 바뀌지만, **공유 썸네일(og-image.jpg)은 별도 파일이라 따로 교체**해야 합니다.
+
+<details>
+<summary>변경 이력</summary>
+
+- 최초에는 `iNNt6UR2TQw` (이순신 축제) 로 지정했었습니다. 레터박스 없는 실사 16:9 촬영본이라 히어로에 적합했기 때문입니다.
+- 2026-08-11, 요청에 따라 `2KXIKStzhJM` 로 변경했습니다. 이 썸네일은 클라이언트가 제작한 게임 프로모션 아트워크로
+  하단 3분의 1에 "한양대 저격" 자막이 박혀 있어, 히어로와 og 이미지 모두 **자막 위쪽만 쓰도록 잘라내는 처리**가 들어갔습니다.
+- 이전 og 이미지는 `assets/og-image-lee.jpg` 로 보관되어 있습니다.
+
+</details>
