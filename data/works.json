@@ -1,0 +1,259 @@
+{
+  "categories": [
+    { "id": "sketch",      "label": "SKETCH",      "labelKo": "스케치" },
+    { "id": "documentary", "label": "DOCUMENTARY", "labelKo": "다큐멘터리" },
+    { "id": "ministry",    "label": "MINISTRY",    "labelKo": "교회·예배" }
+  ],
+  "works": [
+    {
+      "videoId": "2KXIKStzhJM",
+      "title": "마피아42 × 한양대",
+      "subtitle": "한양대에 숨은 마피아를 찾아라!",
+      "rawTitle": "한양대에 숨은 마피아를 찾아라!",
+      "client": "마피아42",
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "mH4eOaifwXg",
+      "title": "LEGO Valentine's Pop-Up",
+      "subtitle": "Seongsu, MUSINSA",
+      "rawTitle": "LEGO Valentine’s Pop-UpSeongsu, MUSINSA",
+      "client": null,
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "Y9ZpaFBCnhc",
+      "title": "PlayX4",
+      "subtitle": "슬라임의 세계 현장 스케치",
+      "rawTitle": "슬라임의 세계 - PlayX4 현장스케치",
+      "client": "슬라임의 세계",
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "iNNt6UR2TQw",
+      "title": "이순신 축제",
+      "subtitle": "현장 스케치",
+      "rawTitle": "이순신 축제 스케치 영상 v최종",
+      "client": null,
+      "year": "2026",
+      "category": "sketch",
+      "featured": true
+    },
+    {
+      "videoId": "u5WlN86HXK0",
+      "title": "포레스트아웃팅스 송도",
+      "subtitle": "숲 컨셉 대형카페 스케치",
+      "rawTitle": "송도 대형카페 포레스트아웃팅스 | 숲 컨셉 카페 스케치 영상 🌿",
+      "client": null,
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "SL3nU7qgLZE",
+      "title": "2026 라면박람회",
+      "subtitle": "현장 스케치",
+      "rawTitle": "2026 라면박람회 스케치영상",
+      "client": null,
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "fip8X5koFd0",
+      "title": "2025 양재천수변문화쉼터 토요콘텐츠 시리즈",
+      "subtitle": "도심 속 작은 쉼, 문화로 물들다",
+      "rawTitle": "2025 양재천수변문화쉼터 토요콘텐츠 시리즈 [도심 속 작은 쉼, 문화로 물들다] 스케치 영상",
+      "client": "강남문화재단",
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "5Z1kxbyiTNM",
+      "title": "빛을 녹음하다, 소리를 움직이다",
+      "subtitle": "삼익문화재단 전시",
+      "rawTitle": "2025. 빛을 녹음하다, 소리를 움직이다. -삼익문화재단-",
+      "client": "삼익문화재단",
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "MGqj9AAMQD8",
+      "title": "제1회 신격호 롯데 청년기업가대상",
+      "subtitle": "결선 현장 스케치",
+      "rawTitle": "[제1회 신격호 롯데 청년기업가대상 결선] 스케치 영상",
+      "client": null,
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "R5AozUHwaYE",
+      "title": "김기수수안과 × Alcon",
+      "subtitle": "제주에서 함께한 의료 협약의 순간",
+      "rawTitle": "[김기수수안과 & Alcon, 제주에서 함께한 의료 협약의 순간] _ 스케치 영상",
+      "client": "김기수수안과",
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "uWvlMqs_UGs",
+      "title": "두드림 페스티벌",
+      "subtitle": "현장 스케치",
+      "rawTitle": "'두드림 페스티벌' _ 스케치 영상",
+      "client": null,
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "fRE-RrUca70",
+      "title": "함께하자 GO!",
+      "subtitle": "현장 스케치",
+      "rawTitle": "함께하자 GO! _ 스케치 영상",
+      "client": null,
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "5XLGjx5ZCzg",
+      "title": "배터리솔루션즈",
+      "subtitle": "회사 홍보영상",
+      "rawTitle": "2025 배터리솔루션즈 회사 홍보영상",
+      "client": "배터리솔루션즈",
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "uFxzytt7AGk",
+      "title": "2025 다니엘기도회 사랑의 헌금",
+      "subtitle": "19일차 · 내 이웃을 내 몸과 같이 사랑하는 길",
+      "rawTitle": "[2025 다니엘기도회 사랑의 헌금] 19일차 - 내 이웃을 내 몸과 같이 사랑하는 길 | 2025-11-19",
+      "client": "다니엘기도회",
+      "year": "2025",
+      "category": "documentary",
+      "featured": false
+    },
+    {
+      "videoId": "HFFFA533KQY",
+      "title": "2025 다니엘기도회 사랑의 헌금",
+      "subtitle": "20일차 · 나의 갈 길 다가도록 동행하소서",
+      "rawTitle": "[2025 다니엘기도회 사랑의 헌금] 20일차 - 나의 갈 길 다가도록 동행하소서 | 2025-11-20",
+      "client": "다니엘기도회",
+      "year": "2025",
+      "category": "documentary",
+      "featured": false
+    },
+    {
+      "videoId": "NSQJF9We-Lo",
+      "title": "2026 THE FLOW",
+      "subtitle": null,
+      "rawTitle": "2026 THE FLOW",
+      "client": null,
+      "year": "2026",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "IEi7zHxJrhY",
+      "title": "2026 오륜교회 중고등부 여름수련회",
+      "subtitle": "Day 1",
+      "rawTitle": "2026 오륜교회 중고등부 여름 수련회 Day1",
+      "client": "오륜교회",
+      "year": "2026",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "rS2CmUgepvM",
+      "title": "2026 오륜교회 중고등부 여름수련회",
+      "subtitle": "Day 2",
+      "rawTitle": "2026 오륜교회 중고등부 여름수련회 Day2",
+      "client": "오륜교회",
+      "year": "2026",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "u4l5cqTLKf8",
+      "title": "2026 오륜교회 중등부 여름수련회",
+      "subtitle": "Day 1",
+      "rawTitle": "2026 오륜교회 중등부 여름수련회 Day1",
+      "client": "오륜교회",
+      "year": "2026",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "q3YiojSV-Xk",
+      "title": "2026 오륜교회 중등부 여름수련회",
+      "subtitle": "Day 2",
+      "rawTitle": "2026 오륜교회 중등부 여름수련회 Day2",
+      "client": "오륜교회",
+      "year": "2026",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "KUeraiyJGKY",
+      "title": "2025 다니엘기도회",
+      "subtitle": "21일간의 여정",
+      "rawTitle": "[2025 다니엘기도회] 21일간의 여정 - 스케치영상",
+      "client": "다니엘기도회",
+      "year": "2025",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "3d-7FZJOsQ4",
+      "title": "SOS",
+      "subtitle": "현장 스케치",
+      "rawTitle": "SOS 스케치 영상",
+      "client": null,
+      "year": "2025",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "5DOB_zNmHyY",
+      "title": "2025 GIL 여름수련회",
+      "subtitle": "현장 스케치",
+      "rawTitle": "[2025 GIL 여름수련회] 스케치 영상",
+      "client": null,
+      "year": "2025",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "0Irs6AIwN98",
+      "title": "15사단 신병교육대 군선교",
+      "subtitle": "현장 스케치",
+      "rawTitle": "'15사단 신병교육대 군선교' _ 스케치영상",
+      "client": null,
+      "year": "2025",
+      "category": "ministry",
+      "featured": false
+    },
+    {
+      "videoId": "OSPsoWUb1wg",
+      "title": "2024 YEONTAN",
+      "subtitle": "현장 스케치",
+      "rawTitle": "2024 YEONTAN _ 스케치",
+      "client": null,
+      "year": "2024",
+      "category": "ministry",
+      "featured": false
+    }
+  ]
+}
