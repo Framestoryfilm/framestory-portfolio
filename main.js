@@ -23,6 +23,8 @@
     lbSub:      document.getElementById('lightboxSub'),
     lbClose:    document.getElementById('lightboxClose'),
     year:       document.getElementById('year'),
+    shareBtn:   document.getElementById('shareBtn'),
+    toast:      document.getElementById('toast'),
   };
 
   /* `current` is set from works.json once loaded — the first category wins */
@@ -368,6 +370,80 @@
     el.heroPlay.addEventListener('click', () => openLightbox(featured));
   }
 
+  /* ── share ─────────────────────────────────────────────────────────────── */
+
+  /* both timers are tracked: an untracked hide would fire during the *next*
+     toast and blank it mid-show */
+  let toastFadeTimer = 0;
+  let toastHideTimer = 0;
+
+  function showToast(message) {
+    if (!el.toast) return;
+
+    clearTimeout(toastFadeTimer);
+    clearTimeout(toastHideTimer);
+
+    el.toast.textContent = message;
+    el.toast.hidden = false;
+
+    /* flush layout so the transition has a start value to animate from.
+       rAF would do too, but it stalls while the tab is unfocused. */
+    void el.toast.offsetHeight;
+    el.toast.classList.add('is-open');
+
+    toastFadeTimer = setTimeout(() => {
+      el.toast.classList.remove('is-open');
+      toastHideTimer = setTimeout(() => { el.toast.hidden = true; }, 320);
+    }, 3200);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* fall through to the legacy path */ }
+
+    /* plain-http origins (e.g. a phone hitting the LAN IP) have no async clipboard */
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function share() {
+    /* the current hash rides along, so sharing from a tab shares that tab */
+    const url = window.location.href;
+
+    /* On phones the native sheet lists KakaoTalk directly — much better than a
+       copy. On desktop the sheet is a dead end, so copy the link instead. */
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+    if (isTouch && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, text: '한 프레임, 이야기를 담다.', url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;   /* user dismissed the sheet */
+      }
+    }
+
+    const copied = await copyText(url);
+    showToast(copied
+      ? '링크를 복사했습니다. 카카오톡에 붙여넣기 하세요.'
+      : '복사에 실패했습니다. 주소창의 링크를 직접 복사해 주세요.');
+  }
+
   /* ── header ────────────────────────────────────────────────────────────── */
 
   function watchHeader() {
@@ -383,6 +459,7 @@
   async function init() {
     el.year.textContent = new Date().getFullYear();
     watchHeader();
+    if (el.shareBtn) el.shareBtn.addEventListener('click', share);
 
     let data;
     try {

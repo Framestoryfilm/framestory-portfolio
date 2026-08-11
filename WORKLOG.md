@@ -38,6 +38,8 @@ index.html (207줄)  styles.css (708줄)  main.js (399줄)  data/works.json (25�
 - **카테고리 탭 3개**: `SKETCH`(13) / `DOCUMENTARY`(2) / `MINISTRY`(10) — **기본 선택은 SKETCH**
   라벨은 `works.json`의 `categories` 한 곳에서만 관리 → `MINISTRY` → `CHURCH` 변경은 한 줄 수정
 - **딥링크**: `#works?cat=ministry` 로 특정 탭이 열린 채 공유 가능
+- **우측 상단 SHARE 버튼**: 휴대폰은 기본 공유 시트(카카오톡 선택 가능), PC는 링크 복사 + 안내 토스트.
+  현재 보고 있는 탭의 주소를 그대로 공유합니다. **카톡 썸네일은 배포 후에만 뜹니다** (아래 참고)
   (교회엔 ministry 링크, 업체엔 sketch 링크를 보내는 용도)
 - **반응형**: 데스크탑 3열 / 태블릿 2열 / 모바일 1열
 - **다크 전용**, 텍스트 대비 WCAG AA 충족

@@ -83,6 +83,16 @@
           <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
         </svg>
       </a>
+      <button type="button" class="nav-share" id="shareBtn" aria-label="이 페이지 링크 공유하기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.6"></circle>
+          <circle cx="6" cy="12" r="2.6"></circle>
+          <circle cx="18" cy="19" r="2.6"></circle>
+          <path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"></path>
+        </svg>
+        <span class="nav-share-label">SHARE</span>
+      </button>
     </nav>
   </div>
 </header>
@@ -185,6 +195,8 @@
     </div>
   </footer>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- ══ LIGHTBOX ══ -->
 <dialog class="lightbox" id="lightbox" aria-label="영상 재생">
