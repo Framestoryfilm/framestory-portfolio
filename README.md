@@ -3,14 +3,15 @@
 영상 감독 **임성열 / 프레임스토리** 포트폴리오 원페이지 사이트.
 빌드 도구 없는 순수 정적 사이트입니다. HTML / CSS / JS 파일을 그대로 올리면 끝입니다.
 
-**프로덕션 URL:** _(배포 후 여기에 기록 — 아래 「배포」 참고)_
+**프로덕션 URL:** <https://framestory-portfolio.vercel.app>
+**레포:** <https://github.com/Framestoryfilm/framestory-portfolio>
 
 ---
 
 ## 영상 추가하는 방법 (3줄)
 
 1. `data/works.json`의 `works` 배열에 객체를 하나 추가한다. (아래 형식 그대로 복사해서 값만 교체)
-2. 저장하고 `git add . && git commit -m "작업 추가" && git push` 한다.
+2. **GitHub Desktop**에서 커밋 메시지를 적고 `Commit to main` → `Push origin`.
 3. Vercel이 push를 감지해 **자동으로 배포**한다. 1분쯤 뒤 새로고침하면 올라와 있다.
 
 ```json
@@ -123,20 +124,10 @@ framestory-portfolio/
 - **우측 상단 SHARE 버튼**
   - **휴대폰**: 눌렀을 때 기본 공유 시트가 열립니다. 여기서 카카오톡을 고르면 바로 전송됩니다.
   - **PC**: 링크를 클립보드에 복사하고 "복사했습니다" 안내가 뜹니다. 카톡에 붙여넣기 하면 됩니다.
-  - **현재 보고 있는 탭이 링크에 포함됩니다.** MINISTRY 탭에서 누르면 `#works?cat=ministry` 가 복사되어,
-    받는 사람도 교회 영상이 열린 채로 봅니다.
-
-> ### ⚠️ 카톡 썸네일이 뜨는 조건
->
-> 공유 버튼은 **링크를 복사·전송할 뿐**이고, 카톡에 보이는 썸네일·제목은 카카오 서버가 그 주소에 직접 접속해
-> `index.html`의 og 태그를 읽어서 만듭니다. 그래서 아래 두 가지가 모두 맞아야 썸네일이 뜹니다.
->
-> 1. **인터넷에 공개된 주소여야 합니다.** 지금처럼 `localhost:8000` 주소를 복사해 보내면 카카오 서버가 접속할 수
->    없으므로 썸네일이 절대 뜨지 않습니다. **Vercel 배포 후에야 동작합니다.**
-> 2. **og 태그의 주소가 실제 배포 주소와 같아야 합니다.** 현재는 임시값(`framestory-portfolio.vercel.app`)이
->    들어 있으니, 배포 후 「배포」 절의 4곳을 실제 주소로 바꿔주세요. 안 바꾸면 제목만 뜨고 이미지가 깨집니다.
->
-> 배포 후에도 썸네일이 안 보이면 아래 「카톡 링크 미리보기가 안 뜰 때」의 캐시 초기화를 먼저 해보세요.
+  - 복사가 막힌 환경에서는 주소를 화면에 띄워 직접 복사할 수 있게 합니다.
+  - **항상 정식 주소(`https://framestory-portfolio.vercel.app/`)를 공유합니다.** 지금 보고 있는 주소가
+    `localhost` 든 Vercel 미리보기 주소든 상관없이 같은 값이 나가고, 카테고리 해시(`#works?cat=…`)도 붙지 않습니다.
+    → 어디서 눌러도 카톡에서 썸네일이 뜨는 주소가 복사됩니다.
 - **히어로 배경은 썸네일 위쪽만 씁니다.** 유튜브 썸네일은 아래 3분의 1에 자막이 박혀 있는 경우가 많아,
   위에서부터 1.5배 확대해 아래쪽을 잘라냅니다. 어떤 화면 크기에서도 이미지 위쪽 66.7%까지만 보입니다.
   배율은 `styles.css`의 `--hero-zoom` 한 곳에서 조절합니다 (`.hero-media img`).
@@ -144,59 +135,39 @@ framestory-portfolio/
 - 카드 전체가 클릭 영역이지만 실제 버튼은 제목 하나뿐입니다 (`.card-trigger`를 카드 전체로 늘려둠).
   스크린리더·키보드 탐색에서 카드당 한 번만 잡히도록 한 구조라, 마크업을 만질 땐 이 점을 유지해 주세요.
 
+> **정식 주소는 `index.html`의 `<link rel="canonical">` 한 곳에서만 관리합니다.**
+> 공유 버튼은 이 값을 그대로 읽어 씁니다(`main.js`의 `siteUrl()`). JS에 주소를 따로 적어두지 않았으니,
+> 도메인을 바꿀 때 이 태그만 고치면 공유 버튼도 자동으로 따라옵니다.
+> `og:url` 과 값이 다르면 개발자 콘솔에 경고가 찍힙니다.
+
+### 카톡 썸네일은 이렇게 동작합니다
+
+공유 버튼은 **링크를 보낼 뿐**이고, 카톡에 보이는 썸네일·제목은 카카오 서버가 그 주소에 직접 접속해
+`index.html`의 og 태그를 읽어서 만듭니다. 현재 배포된 주소와 og 태그 주소가 일치하므로 **정상 동작합니다.**
+
+처음 보낼 때 미리보기가 안 뜨거나 옛 이미지가 보이면, 아래 「카톡 링크 미리보기가 안 뜰 때」의
+카카오 디버거로 캐시를 한 번 지워주세요.
+
 ---
 
-## 배포
+## 배포 (설정 완료)
 
-### 1. GitHub
+GitHub 레포와 Vercel 연결이 **이미 끝나 있습니다.** 앞으로는 push만 하면 자동 배포됩니다.
 
-```bash
-cd framestory-portfolio
-git init
-git add .
-git commit -m "FRAME STORY 포트폴리오 사이트"
-```
+- **레포**: <https://github.com/Framestoryfilm/framestory-portfolio>
+- **프로덕션**: <https://framestory-portfolio.vercel.app>
 
-GitHub CLI(`gh`)가 설치돼 있다면:
+### 평소 배포 흐름
 
-```bash
-gh repo create framestory-portfolio --public --source=. --push
-```
+1. 파일을 고치고 저장한다
+2. **GitHub Desktop** → 커밋 메시지 입력 → `Commit to main` → `Push origin`
+3. Vercel이 자동 감지해 1분 내외로 재배포. 새로고침하면 반영돼 있다
 
-없다면 [github.com/new](https://github.com/new) 에서 `framestory-portfolio` 레포를 만든 뒤:
+배포 상태는 [vercel.com](https://vercel.com) 대시보드의 프로젝트 → **Deployments** 에서 볼 수 있습니다.
+빌드가 없는 정적 사이트라 실패할 일은 거의 없습니다.
 
-```bash
-git remote add origin https://github.com/<본인계정>/framestory-portfolio.git
-git branch -M main
-git push -u origin main
-```
-
-### 2. Vercel
-
-가장 쉬운 방법은 **웹에서 붙이는 것**입니다. CLI 설치가 필요 없습니다.
-
-1. [vercel.com](https://vercel.com) 에 GitHub 계정으로 로그인
-2. **Add New… → Project** → `framestory-portfolio` 레포 선택 → **Import**
-3. Framework Preset은 **Other**, 나머지 설정은 손대지 않고 **Deploy**
-4. 끝. 이후로는 `git push`만 하면 자동 배포됩니다.
-
-CLI로 하고 싶다면:
-
-```bash
-npm i -g vercel
-vercel login     # 브라우저 인증 필요
-vercel --prod
-```
-
-배포가 끝나면 받은 주소(`https://<프로젝트명>.vercel.app`)를 **아래 4곳에 반영**해야 카톡 공유 썸네일이 정상 동작합니다.
-
-- `index.html` — `og:url`, `og:image`, `og:image:secure_url`, `twitter:image`, `<link rel="canonical">`
-- `robots.txt` — `Sitemap:` 줄
-- `sitemap.xml` — `<loc>`
-- 이 README 맨 위 **프로덕션 URL**
-
-현재는 임시로 `https://framestory-portfolio.vercel.app` 이 들어가 있습니다.
-실제 주소가 다르면 전부 찾아 바꿔주세요 (편집기에서 `framestory-portfolio.vercel.app` 검색).
+> 주소를 바꾸지 않는 한 og 태그·robots·sitemap은 **손댈 필요가 없습니다.**
+> 도메인을 새로 붙일 때만 아래 「도메인 연결 절차」의 주소 교체를 하시면 됩니다.
 
 ---
 
@@ -269,4 +240,17 @@ vercel --prod
 - DNS 반영에 보통 10분~1시간, 길면 24시간까지 걸립니다.
 - Vercel Domains 화면이 **Valid Configuration**으로 바뀌면 완료입니다.
 - HTTPS 인증서는 Vercel이 자동 발급합니다. 따로 할 일 없습니다.
-- 연결 후 **위 「배포」의 URL 4곳을 새 도메인으로 바꾸고**, 카카오 디버거로 캐시를 한 번 초기화하세요.
+### 5) 연결 후 주소 교체 (도메인을 붙일 때만)
+
+도메인이 붙으면 파일 안의 주소를 새 도메인으로 바꿔야 합니다. 아래 **3개 파일**만 고치면 됩니다.
+
+| 파일 | 고칠 곳 |
+|---|---|
+| `index.html` | `<link rel="canonical">`, `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` |
+| `robots.txt` | `Sitemap:` 줄 |
+| `sitemap.xml` | `<loc>` |
+
+> **공유 버튼은 따로 고칠 필요가 없습니다.** `canonical` 값을 읽어 쓰도록 되어 있어서 자동으로 새 도메인을 공유합니다.
+> (README 맨 위의 프로덕션 URL 표기도 같이 바꿔주면 좋습니다.)
+
+바꾼 뒤 push → 재배포 → 카카오 디버거에서 캐시를 한 번 초기화하세요.

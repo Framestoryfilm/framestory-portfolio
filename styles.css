@@ -218,6 +218,21 @@ ul { list-style: none; padding: 0; }
 }
 .toast.is-open { opacity: 1; transform: translate(-50%, 0); }
 
+/* shown only when the clipboard is unavailable — must be selectable by hand */
+.toast-url {
+  display: block;
+  margin-top: .5rem;
+  padding: .4rem .7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, .08);
+  color: var(--text);
+  font-size: .8rem;
+  line-height: 1.5;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
 /* ── hero ────────────────────────────────────────────────────────────────── */
 .hero {
   position: relative;

@@ -372,18 +372,58 @@
 
   /* ── share ─────────────────────────────────────────────────────────────── */
 
+  /**
+   * The canonical <link> in index.html is the single source of truth for the
+   * public address. location.href is never used: it would hand out a localhost
+   * URL during testing, or a per-deploy Vercel preview host, and the KakaoTalk
+   * crawler can reach neither. Moving to a custom domain = edit index.html only.
+   */
+  let cachedSiteUrl = '';
+
+  function siteUrl() {
+    if (cachedSiteUrl) return cachedSiteUrl;
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const href = canonical ? canonical.href : '';
+    const og = ogUrl ? ogUrl.content : '';
+    const trim = (u) => u.replace(/\/+$/, '');
+
+    if (href && og && trim(href) !== trim(og)) {
+      console.warn('[FRAME STORY] canonical과 og:url이 다릅니다 — 카톡 미리보기가 어긋날 수 있습니다.',
+        { canonical: href, 'og:url': og });
+    }
+
+    /* last resort: a copy of the page served without a canonical tag */
+    cachedSiteUrl = href || og || (window.location.origin + '/');
+    return cachedSiteUrl;
+  }
+
   /* both timers are tracked: an untracked hide would fire during the *next*
      toast and blank it mid-show */
   let toastFadeTimer = 0;
   let toastHideTimer = 0;
 
-  function showToast(message) {
+  function showToast(message, url) {
     if (!el.toast) return;
 
     clearTimeout(toastFadeTimer);
     clearTimeout(toastHideTimer);
 
-    el.toast.textContent = message;
+    el.toast.replaceChildren(
+      Object.assign(document.createElement('span'), { textContent: message })
+    );
+
+    /* clipboard refused (plain-http origin, hardened browser): put the address
+       on screen, pre-selected, so it can still be copied by hand */
+    if (url) {
+      const shown = document.createElement('span');
+      shown.className = 'toast-url';
+      shown.textContent = url;
+      el.toast.append(shown);
+      selectNode(shown);
+    }
+
     el.toast.hidden = false;
 
     /* flush layout so the transition has a start value to animate from.
@@ -394,7 +434,17 @@
     toastFadeTimer = setTimeout(() => {
       el.toast.classList.remove('is-open');
       toastHideTimer = setTimeout(() => { el.toast.hidden = true; }, 320);
-    }, 3200);
+    }, url ? 9000 : 3200);
+  }
+
+  function selectNode(node) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (err) { /* selection is a nicety, not a requirement */ }
   }
 
   async function copyText(text) {
@@ -422,8 +472,8 @@
   }
 
   async function share() {
-    /* the current hash rides along, so sharing from a tab shares that tab */
-    const url = window.location.href;
+    /* always the clean canonical root — no hash, no localhost, no preview host */
+    const url = siteUrl();
 
     /* On phones the native sheet lists KakaoTalk directly — much better than a
        copy. On desktop the sheet is a dead end, so copy the link instead. */
@@ -439,9 +489,8 @@
     }
 
     const copied = await copyText(url);
-    showToast(copied
-      ? '링크를 복사했습니다. 카카오톡에 붙여넣기 하세요.'
-      : '복사에 실패했습니다. 주소창의 링크를 직접 복사해 주세요.');
+    if (copied) showToast('링크를 복사했습니다. 카카오톡에 붙여넣기 하세요.');
+    else showToast('복사가 막혀 있습니다. 아래 주소를 길게 눌러 복사해 주세요.', url);
   }
 
   /* ── header ────────────────────────────────────────────────────────────── */
