@@ -16,6 +16,16 @@
       "featured": true
     },
     {
+      "videoId": "RKLEjJtSvnk",
+      "title": "마피아42 × 창원",
+      "subtitle": "42시티 x 창원 합동 수사본부",
+      "rawTitle": "[현장 보고서] 42시티x창원 합동 수사본부",
+      "client": "마피아42",
+      "year": "2026",
+      "category": "sketch",
+      "featured": false
+    },
+    {
       "videoId": "mH4eOaifwXg",
       "title": "LEGO Valentine's Pop-Up",
       "subtitle": "Seongsu, MUSINSA",
@@ -156,6 +166,17 @@
       "featured": false
     },
     {
+      "videoId": "4iaUx-QBAkU",
+      "title": "2026 다니엘기도회",
+      "subtitle": "21일간의 여정",
+      "rawTitle": "[2026 다니엘기도회] 21일간의 여정 - 스케치영상",
+      "client": "다니엘기도회",
+      "year": "2026",
+      "category": "ministry",
+      "order": 1,
+      "featured": false
+    },
+    {
       "videoId": "NSQJF9We-Lo",
       "title": "2026 THE FLOW",
       "subtitle": null,
@@ -214,7 +235,6 @@
       "client": "다니엘기도회",
       "year": "2025",
       "category": "ministry",
-      "order": 1,
       "featured": false
     },
     {

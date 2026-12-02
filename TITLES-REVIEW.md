@@ -1,6 +1,6 @@
 # 제목 검증 리포트 (TITLES-REVIEW)
 
-작성일: 2026-08-11 · 총 25편 (중복 제거 후)
+작성일: 2026-08-11 · 최종 수정 2026-12-02 · 총 27편 (중복 제거 후)
 
 ## 검증 방법
 
@@ -10,7 +10,7 @@
 curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDEO_ID&format=json"
 ```
 
-- **25편 전부 조회 성공** (실패 0건, `rawTitle: null` 항목 없음)
+- **27편 전부 조회 성공** (실패 0건, `rawTitle: null` 항목 없음)
 - `year` 필드는 근거를 두 가지로 나눴습니다.
   - **제목에 연도가 있으면** 그 연도를 사용 (행사 연도)
   - **제목에 연도가 없으면** YouTube 업로드일의 연도를 사용
@@ -50,11 +50,12 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 
 ## 전체 목록
 
-### SKETCH — 13편
+### SKETCH — 14편
 
 | videoId | rawTitle (oEmbed 원본) | 최종 표시 제목 | 부제 | year | 카테고리 |
 |---|---|---|---|---|---|
 | `2KXIKStzhJM` | 한양대에 숨은 마피아를 찾아라! | 마피아42 × 한양대 | 한양대에 숨은 마피아를 찾아라! | 2026 | sketch |
+| `RKLEjJtSvnk` | [현장 보고서] 42시티x창원 합동 수사본부 | 마피아42 × 창원 | 42시티 x 창원 합동 수사본부 | 2026 | sketch |
 | `mH4eOaifwXg` | LEGO Valentine's Pop-UpSeongsu, MUSINSA | LEGO Valentine's Pop-Up | Seongsu, MUSINSA | 2026 | sketch |
 | `Y9ZpaFBCnhc` | 슬라임의 세계 - PlayX4 현장스케치 | PlayX4 | 슬라임의 세계 현장 스케치 | 2026 | sketch |
 | `iNNt6UR2TQw` | 이순신 축제 스케치 영상 v최종 | 이순신 축제 | 현장 스케치 | 2026 | sketch |
@@ -75,10 +76,11 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `uFxzytt7AGk` | [2025 다니엘기도회 사랑의 헌금] 19일차 - 내 이웃을 내 몸과 같이 사랑하는 길 \| 2025-11-19 | 2025 다니엘기도회 사랑의 헌금 | 19일차 · 내 이웃을 내 몸과 같이 사랑하는 길 | 2025 | documentary |
 | `HFFFA533KQY` | [2025 다니엘기도회 사랑의 헌금] 20일차 - 나의 갈 길 다가도록 동행하소서 \| 2025-11-20 | 2025 다니엘기도회 사랑의 헌금 | 20일차 · 나의 갈 길 다가도록 동행하소서 | 2025 | documentary |
 
-### MINISTRY — 10편
+### MINISTRY — 11편
 
 | videoId | rawTitle (oEmbed 원본) | 최종 표시 제목 | 부제 | year | 카테고리 |
 |---|---|---|---|---|---|
+| `4iaUx-QBAkU` | [2026 다니엘기도회] 21일간의 여정 - 스케치영상 | 2026 다니엘기도회 | 21일간의 여정 | 2026 | ministry |
 | `NSQJF9We-Lo` | 2026 THE FLOW | 2026 THE FLOW | — | 2026 | ministry |
 | `IEi7zHxJrhY` | 2026 오륜교회 중고등부 여름 수련회 Day1 | 2026 오륜교회 중고등부 여름수련회 | Day 1 | 2026 | ministry |
 | `rS2CmUgepvM` | 2026 오륜교회 중고등부 여름수련회 Day2 | 2026 오륜교회 중고등부 여름수련회 | Day 2 | 2026 | ministry |
@@ -89,6 +91,9 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `5DOB_zNmHyY` | [2025 GIL 여름수련회] 스케치 영상 | 2025 GIL 여름수련회 | 현장 스케치 | 2025 | ministry |
 | `0Irs6AIwN98` | '15사단 신병교육대 군선교' _ 스케치영상 | 15사단 신병교육대 군선교 | 현장 스케치 | 2025 | ministry |
 | `OSPsoWUb1wg` | 2024 YEONTAN _ 스케치 | 2024 YEONTAN | 현장 스케치 | 2024 | ministry |
+
+**탭 상단 고정 (`order`)** — 2026-12-02 변경: ① `4iaUx-QBAkU` 2026 다니엘기도회 → ② `3d-7FZJOsQ4` 2025 Save Our Spirits → ③ `NSQJF9We-Lo` 2026 THE FLOW.
+`KUeraiyJGKY`(2025 다니엘기도회)는 `order`를 빼서 나머지와 함께 뒤쪽에 나옵니다. 두 다니엘기도회는 표시 제목의 연도(2025 / 2026)로 구분됩니다.
 
 ---
 
@@ -103,16 +108,16 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 
 | 채운 항목 | client | 근거 |
 |---|---|---|
-| `2KXIKStzhJM` | 마피아42 | 업로드 채널 = 마피아42 공식 |
+| `2KXIKStzhJM`, `RKLEjJtSvnk` | 마피아42 | 업로드 채널 = 마피아42 공식 |
 | `Y9ZpaFBCnhc` | 슬라임의 세계 | 업로드 채널 |
 | `fip8X5koFd0` | 강남문화재단 | 업로드 채널 (강남문화재단GFAC) |
 | `5XLGjx5ZCzg` | 배터리솔루션즈 | 업로드 채널 (주식회사배터리솔루션즈) |
 | `5Z1kxbyiTNM` | 삼익문화재단 | 원본 제목에 명시 |
 | `R5AozUHwaYE` | 김기수수안과 | 원본 제목에 명시 |
-| `KUeraiyJGKY`, `uFxzytt7AGk`, `HFFFA533KQY` | 다니엘기도회 | 업로드 채널 |
+| `KUeraiyJGKY`, `4iaUx-QBAkU`, `uFxzytt7AGk`, `HFFFA533KQY` | 다니엘기도회 | 업로드 채널 |
 | `IEi7zHxJrhY`, `rS2CmUgepvM`, `u4l5cqTLKf8`, `q3YiojSV-Xk` | 오륜교회 | 원본 제목에 명시 |
 
-위 **13편**만 채웠고, 나머지 **12편은 `client: null`** 입니다 — 추측하지 않았습니다.
+위 **15편**만 채웠고, 나머지 **12편은 `client: null`** 입니다 — 추측하지 않았습니다.
 
 ## 대표 영상 (featured)
 
