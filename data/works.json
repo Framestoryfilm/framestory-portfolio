@@ -46,20 +46,30 @@
       "featured": false
     },
     {
-      "videoId": "iNNt6UR2TQw",
-      "title": "이순신 축제",
-      "subtitle": "현장 스케치",
-      "rawTitle": "이순신 축제 스케치 영상 v최종",
+      "videoId": "u5WlN86HXK0",
+      "title": "포레스트아웃팅스 송도",
+      "subtitle": "숲 컨셉 대형카페 스케치",
+      "rawTitle": "송도 대형카페 포레스트아웃팅스 | 숲 컨셉 카페 스케치 영상 🌿",
       "client": null,
       "year": "2026",
       "category": "sketch",
       "featured": false
     },
     {
-      "videoId": "u5WlN86HXK0",
-      "title": "포레스트아웃팅스 송도",
-      "subtitle": "숲 컨셉 대형카페 스케치",
-      "rawTitle": "송도 대형카페 포레스트아웃팅스 | 숲 컨셉 카페 스케치 영상 🌿",
+      "videoId": "5XLGjx5ZCzg",
+      "title": "배터리솔루션즈",
+      "subtitle": "회사 홍보영상",
+      "rawTitle": "2025 배터리솔루션즈 회사 홍보영상",
+      "client": "배터리솔루션즈",
+      "year": "2025",
+      "category": "sketch",
+      "featured": false
+    },
+    {
+      "videoId": "iNNt6UR2TQw",
+      "title": "이순신 축제",
+      "subtitle": "현장 스케치",
+      "rawTitle": "이순신 축제 스케치 영상 v최종",
       "client": null,
       "year": "2026",
       "category": "sketch",
@@ -136,16 +146,6 @@
       "featured": false
     },
     {
-      "videoId": "5XLGjx5ZCzg",
-      "title": "배터리솔루션즈",
-      "subtitle": "회사 홍보영상",
-      "rawTitle": "2025 배터리솔루션즈 회사 홍보영상",
-      "client": "배터리솔루션즈",
-      "year": "2025",
-      "category": "sketch",
-      "featured": false
-    },
-    {
       "videoId": "uFxzytt7AGk",
       "title": "2025 다니엘기도회 사랑의 헌금",
       "subtitle": "19일차 · 내 이웃을 내 몸과 같이 사랑하는 길",
@@ -172,8 +172,8 @@
       "rawTitle": "[2026 다니엘기도회] 21일간의 여정 - 스케치영상",
       "client": "다니엘기도회",
       "year": "2026",
-      "category": "ministry",
-      "order": 1,
+      "category": ["ministry", "sketch"],
+      "order": { "ministry": 1, "sketch": 2 },
       "featured": false
     },
     {

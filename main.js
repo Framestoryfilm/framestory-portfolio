@@ -75,7 +75,37 @@
 
   const categoryOf = (id) => state.categories.find((c) => c.id === id) || null;
 
-  const countIn = (id) => state.works.filter((w) => w.category === id).length;
+  /* `category` is one id ("sketch") or several (["ministry", "sketch"]) —
+     a work listed under several shows up, and is counted, in each of them */
+  const catsOf = (work) =>
+    (Array.isArray(work.category) ? work.category : [work.category])
+      .filter((c) => typeof c === 'string' && c);
+
+  const inCat = (work, id) => catsOf(work).includes(id);
+
+  const countIn = (id) => state.works.filter((w) => inCat(w, id)).length;
+
+  /* `order` is one number (same slot in every category the work belongs to)
+     or a per-category map ({ "ministry": 1, "sketch": 2 }). null = not pinned. */
+  const orderIn = (work, id) => {
+    const raw = (work.order && typeof work.order === 'object') ? work.order[id] : work.order;
+    return (typeof raw === 'number' && isFinite(raw) && raw >= 1) ? raw : null;
+  };
+
+  /* Works of one category, in display order: `order: N` claims the Nth slot,
+     everything else fills the remaining slots in works.json order. */
+  function worksIn(id) {
+    const all = state.works.filter((w) => inCat(w, id));
+    const list = all.filter((w) => orderIn(w, id) === null);
+
+    all
+      .map((w, i) => ({ w, i, n: orderIn(w, id) }))
+      .filter((x) => x.n !== null)
+      .sort((a, b) => (a.n - b.n) || (a.i - b.i))
+      .forEach(({ w, n }) => list.splice(Math.min(Math.round(n) - 1, list.length), 0, w));
+
+    return list;
+  }
 
   function renderFilters() {
     el.filterBar.replaceChildren(...state.categories.map((cat) => {
@@ -112,7 +142,9 @@
   }
 
   function buildCard(work, index) {
-    const cat = categoryOf(work.category);
+    /* a work shared between tabs is tagged with the tab it is being shown in */
+    const cats = catsOf(work);
+    const cat = categoryOf(cats.includes(state.current) ? state.current : cats[0]);
 
     /* an <article> holding one <button>: a button may not contain a heading,
        and the trigger is stretched over the card with ::after instead */
@@ -178,7 +210,7 @@
 
     const tag = document.createElement('span');
     tag.className = 'card-tag';
-    tag.textContent = cat ? cat.label : String(work.category || '').toUpperCase();
+    tag.textContent = cat ? cat.label : String(cats[0] || '').toUpperCase();
     meta.append(tag);
 
     if (work.client) {
@@ -197,17 +229,8 @@
     return card;
   }
 
-  /* `order` pins an item near the top; everything else keeps works.json order.
-     Array#sort is stable, so untagged items never shuffle among themselves. */
-  const byOrder = (a, b) => {
-    const rank = (w) => (typeof w.order === 'number' && isFinite(w.order) ? w.order : Infinity);
-    return rank(a) - rank(b);
-  };
-
   function renderGrid() {
-    const list = state.works
-      .filter((w) => w.category === state.current)
-      .sort(byOrder);
+    const list = worksIn(state.current);
 
     const frag = document.createDocumentFragment();
     const cards = list.map((work, i) => buildCard(work, i));

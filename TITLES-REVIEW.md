@@ -50,7 +50,7 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 
 ## 전체 목록
 
-### SKETCH — 14편
+### SKETCH — 14편 (+ MINISTRY와 함께 노출되는 `4iaUx-QBAkU` 1편 = 탭 배지 15)
 
 | videoId | rawTitle (oEmbed 원본) | 최종 표시 제목 | 부제 | year | 카테고리 |
 |---|---|---|---|---|---|
@@ -93,6 +93,7 @@ curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDE
 | `OSPsoWUb1wg` | 2024 YEONTAN _ 스케치 | 2024 YEONTAN | 현장 스케치 | 2024 | ministry |
 
 **탭 상단 고정 (`order`)** — 2026-12-02 변경: ① `4iaUx-QBAkU` 2026 다니엘기도회 → ② `3d-7FZJOsQ4` 2025 Save Our Spirits → ③ `NSQJF9We-Lo` 2026 THE FLOW.
+2026-12-31 변경: `4iaUx-QBAkU`는 `category: ["ministry", "sketch"]`, `order: { "ministry": 1, "sketch": 2 }`로 SKETCH 2번째에도 노출. SKETCH 배열 순서에서 배터리솔루션즈·이순신 축제를 포레스트아웃팅스 뒤(7·8번)로 이동.
 `KUeraiyJGKY`(2025 다니엘기도회)는 `order`를 빼서 나머지와 함께 뒤쪽에 나옵니다. 두 다니엘기도회는 표시 제목의 연도(2025 / 2026)로 구분됩니다.
 
 ---
